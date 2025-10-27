@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSI Factory MVP - MSI Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .form-container {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        .form-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-section h2::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 25px;
+            background: #667eea;
+            margin-right: 10px;
+            border-radius: 3px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .generate-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .loader.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .result.success {
+            display: block;
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .result.error {
+            display: block;
+            background: #f8d7da;
+            border: 2px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .result h3 {
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background: #218838;
+        }
+
+        .logs {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            white-space: pre-wrap;
+            color: #333;
+        }
+
+        .guid-generator {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 5px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+        }
+
+        .guid-generator:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏭 celerDeploy X1</h1>
+            <p>Generate MSI Packages from JFrog Artifacts</p>
+        </div>
+
+        <div class="form-container">
+            <form id="msiForm">
+                <!-- JFrog Configuration -->
+                <div class="form-section">
+                    <h2>📦 JFrog Artifact Configuration</h2>
+                    
+                    <div class="form-group">
+                        <label for="jfrog_url">JFrog Artifact URL *</label>
+                        <input type="url" id="jfrog_url" name="jfrog_url"  value="http://localhost/deploy.zip" required 
+                               placeholder="https://yourcompany.jfrog.io/artifactory/repo/path/artifact.zip">
+                        <small>Full URL to the zip artifact in JFrog Artifactory</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jfrog_username">JFrog Username</label>
+                        <input type="text" id="jfrog_username" name="jfrog_username" value="admin"
+                               placeholder="username (leave empty for public repos)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jfrog_password">JFrog Password / API Key</label>
+                        <input type="password" id="jfrog_password" name="jfrog_password" value="admin@1234"
+                               placeholder="password or API key">
+                    </div>
+                </div>
+
+                <!-- MSI Information -->
+                <div class="form-section">
+                    <h2>📋 MSI Package Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="app_name">Application Name *</label>
+                        <input type="text" id="app_name" name="app_name" value="TestInstall" required 
+                               placeholder="My Application">
+                        <small>Display name for your application</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="app_version">Application Version *</label>
+                        <input type="text" id="app_version" name="app_version" value="1.0.0.0" required
+                               placeholder="1.0.0.0" pattern="\d+\.\d+\.\d+\.\d+">
+                        <small>Version in format: Major.Minor.Patch (e.g., 1.0.0.0)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="upgrade_code">
+                            Upgrade Code (GUID) *
+                            <button type="button" class="guid-generator" onclick="generateGUID()">
+                                Generate GUID
+                            </button>
+                        </label>
+                        <input type="text" id="upgrade_code" name="upgrade_code" required 
+                               placeholder="12345678-1234-1234-1234-123456789ABC"
+                               pattern="[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}">
+                        <small>Unique identifier for upgrade detection (must remain constant across versions)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="install_path">Installation Path *</label>
+                        <input type="text" id="install_path" name="install_path" value="C:\temp\testInstall" required 
+                               placeholder="C:\Program Files\MyCompany\MyApp">
+                        <small>Target installation directory on user's machine</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company_name">Company Name</label>
+                        <input type="text" id="company_name" name="company_name" 
+                               placeholder="Your Company" value="Your Company">
+                    </div>
+                </div>
+
+                <button type="submit" class="generate-btn" id="generateBtn">
+                    🚀 Generate MSI Package
+                </button>
+            </form>
+
+            <!-- Loader -->
+            <div class="loader" id="loader">
+                <div class="spinner"></div>
+                <h3>Wrapping Package...</h3>
+                <p>This may take a few minutes. Please wait.</p>
+            </div>
+
+            <!-- Result -->
+            <div class="result" id="result">
+                <h3 id="resultTitle"></h3>
+                <p id="resultMessage"></p>
+                <div id="downloadLink"></div>
+                <div class="logs" id="logs"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateGUID() {
+            // Generate a random GUID
+            const guid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                const r = Math.random() * 16 | 0;
+                const v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16).toUpperCase();
+            });
+            document.getElementById('upgrade_code').value = guid;
+        }
+
+        document.getElementById('msiForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const formData = new FormData(form);
+            const generateBtn = document.getElementById('generateBtn');
+            const loader = document.getElementById('loader');
+            const result = document.getElementById('result');
+
+            // Show loader
+            generateBtn.disabled = true;
+            loader.classList.add('active');
+            result.style.display = 'none';
+            result.className = 'result';
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                // Hide loader
+                loader.classList.remove('active');
+                generateBtn.disabled = false;
+
+                // Show result
+                result.className = data.success ? 'result success' : 'result error';
+                document.getElementById('resultTitle').textContent = 
+                    data.success ? '✅ Success!' : '❌ Error';
+                document.getElementById('resultMessage').textContent = data.message;
+
+                // Show download link if successful
+                if (data.success) {
+                    document.getElementById('downloadLink').innerHTML = 
+                        `<a href="${data.download_url}" class="download-btn" download>
+                            ⬇️ Download ${data.filename}
+                        </a>`;
+                } else {
+                    document.getElementById('downloadLink').innerHTML = '';
+                }
+
+                // Show logs
+                if (data.logs && data.logs.length > 0) {
+                    document.getElementById('logs').textContent = data.logs.join('\n');
+                }
+
+            } catch (error) {
+                loader.classList.remove('active');
+                generateBtn.disabled = false;
+                result.className = 'result error';
+                document.getElementById('resultTitle').textContent = '❌ Error';
+                document.getElementById('resultMessage').textContent = 
+                    'An unexpected error occurred: ' + error.message;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Files.wxs - Auto-generated from C:\Git\MVP\TOOLS\Source -->
+  <Fragment>
+    <ComponentGroup Id="WebApplicationFiles" Directory="INSTALLFOLDER">
+      <Component Id="File_Autofac_dll_0" Guid="E93D123B-E275-CCB9-027B-4358B7CB52F3">
+        <File Id="File_Autofac_dll_F_0" Source="Source/Autofac.dll" Name="Autofac.dll" />
+      </Component>
+      <Component Id="File_Autofac_Integration_Mvc_dll_1" Guid="042C126D-0002-46F1-15F5-C0A56C2169D4">
+        <File Id="File_Autofac_Integration_Mvc_dll_F_1" Source="Source/Autofac.Integration.Mvc.dll" Name="Autofac.Integration.Mvc.dll" />
+      </Component>
+      <Component Id="File_Autofac_Integration_Mvc_xml_2" Guid="CDA8F7B9-7536-1FCC-1FBA-ECFA242858FD">
+        <File Id="File_Autofac_Integration_Mvc_xml_F_2" Source="Source/Autofac.Integration.Mvc.xml" Name="Autofac.Integration.Mvc.xml" />
+      </Component>
+      <Component Id="File_Autofac_Integration_WebApi_dll_3" Guid="EAC6C147-3B45-2035-CA01-80A7109B7AD8">
+        <File Id="File_Autofac_Integration_WebApi_dll_F_3" Source="Source/Autofac.Integration.WebApi.dll" Name="Autofac.Integration.WebApi.dll" />
+      </Component>
+      <Component Id="File_Autofac_Integration_WebApi_pdb_4" Guid="BDA1CBB0-54D0-C9C0-20DE-9F939206AC3D">
+        <File Id="File_Autofac_Integration_WebApi_pdb_F_4" Source="Source/Autofac.Integration.WebApi.pdb" Name="Autofac.Integration.WebApi.pdb" />
+      </Component>
+      <Component Id="File_Autofac_Integration_WebApi_xml_5" Guid="5BCDE0DE-B61E-F58F-FEDE-D9BBFDE7C209">
+        <File Id="File_Autofac_Integration_WebApi_xml_F_5" Source="Source/Autofac.Integration.WebApi.xml" Name="Autofac.Integration.WebApi.xml" />
+      </Component>
+      <Component Id="File_Autofac_xml_6" Guid="5FCEB761-6508-D074-F2A6-4EDF930AE5B2">
+        <File Id="File_Autofac_xml_F_6" Source="Source/Autofac.xml" Name="Autofac.xml" />
+      </Component>
+      <Component Id="File_EntityFramework_dll_7" Guid="E8EC4F45-B7C0-C6C0-7EB2-A5B4BF136670">
+        <File Id="File_EntityFramework_dll_F_7" Source="Source/EntityFramework.dll" Name="EntityFramework.dll" />
+      </Component>
+      <Component Id="File_EntityFramework_SqlServer_dll_8" Guid="B5D30784-9501-F449-E6D4-53DE3C24C406">
+        <File Id="File_EntityFramework_SqlServer_dll_F_8" Source="Source/EntityFramework.SqlServer.dll" Name="EntityFramework.SqlServer.dll" />
+      </Component>
+      <Component Id="File_EntityFramework_SqlServer_xml_9" Guid="ADA88D4C-9EAD-3C48-B6F1-59F7395CF79C">
+        <File Id="File_EntityFramework_SqlServer_xml_F_9" Source="Source/EntityFramework.SqlServer.xml" Name="EntityFramework.SqlServer.xml" />
+      </Component>
+      <Component Id="File_EntityFramework_xml_10" Guid="B0F7A1BD-4213-3713-9C20-7626D91F0425">
+        <File Id="File_EntityFramework_xml_F_10" Source="Source/EntityFramework.xml" Name="EntityFramework.xml" />
+      </Component>
+      <Component Id="File_LinqKit_dll_11" Guid="1C4E11DA-2F93-3983-4F6C-93361C4F0A84">
+        <File Id="File_LinqKit_dll_F_11" Source="Source/LinqKit.dll" Name="LinqKit.dll" />
+      </Component>
+      <Component Id="File_LinqKit_xml_12" Guid="FDC75C7C-21CD-353E-4AD9-701527CAD740">
+        <File Id="File_LinqKit_xml_F_12" Source="Source/LinqKit.xml" Name="LinqKit.xml" />
+      </Component>
+      <Component Id="File_Microsoft_ApplicationInsights_dll_13" Guid="1B37CEF3-3220-EE79-F08A-3A2195D7423F">
+        <File Id="File_Microsoft_ApplicationInsights_dll_F_13" Source="Source/Microsoft.ApplicationInsights.dll" Name="Microsoft.ApplicationInsights.dll" />
+      </Component>
+      <Component Id="File_Microsoft_ApplicationInsights_xml_14" Guid="798074A6-E2D2-E0B6-FA91-BDADCAE1602D">
+        <File Id="File_Microsoft_ApplicationInsights_xml_F_14" Source="Source/Microsoft.ApplicationInsights.xml" Name="Microsoft.ApplicationInsights.xml" />
+      </Component>
+      <Component Id="File_Microsoft_Owin_dll_15" Guid="AEC5D35F-437B-9229-D32B-D0E8D4F61091">
+        <File Id="File_Microsoft_Owin_dll_F_15" Source="Source/Microsoft.Owin.dll" Name="Microsoft.Owin.dll" />
+      </Component>
+      <Component Id="File_Microsoft_Owin_Host_SystemWeb_dll_16" Guid="21D7FBC0-582B-7965-557E-C6C59185981D">
+        <File Id="File_Microsoft_Owin_Host_SystemWeb_dll_F_16" Source="Source/Microsoft.Owin.Host.SystemWeb.dll" Name="Microsoft.Owin.Host.SystemWeb.dll" />
+      </Component>
+      <Component Id="File_Microsoft_Owin_Host_SystemWeb_xml_17" Guid="D13F26D1-05B7-7AD0-5510-6DFD5259F164">
+        <File Id="File_Microsoft_Owin_Host_SystemWeb_xml_F_17" Source="Source/Microsoft.Owin.Host.SystemWeb.xml" Name="Microsoft.Owin.Host.SystemWeb.xml" />
+      </Component>
+      <Component Id="File_Microsoft_Owin_xml_18" Guid="538A3C80-1E41-0E50-A3AF-53C3EF366C3B">
+        <File Id="File_Microsoft_Owin_xml_F_18" Source="Source/Microsoft.Owin.xml" Name="Microsoft.Owin.xml" />
+      </Component>
+      <Component Id="File_Microsoft_Web_Infrastructure_dll_19" Guid="586435C8-3277-78B1-F64B-CB23E824C0F4">
+        <File Id="File_Microsoft_Web_Infrastructure_dll_F_19" Source="Source/Microsoft.Web.Infrastructure.dll" Name="Microsoft.Web.Infrastructure.dll" />
+      </Component>
+      <Component Id="File_Newtonsoft_Json_dll_20" Guid="FD66619E-F20F-4DA8-81B6-ADB43A432277">
+        <File Id="File_Newtonsoft_Json_dll_F_20" Source="Source/Newtonsoft.Json.dll" Name="Newtonsoft.Json.dll" />
+      </Component>
+      <Component Id="File_Newtonsoft_Json_xml_21" Guid="19A949F7-8D3F-A9BE-208F-C7A91770CC0C">
+        <File Id="File_Newtonsoft_Json_xml_F_21" Source="Source/Newtonsoft.Json.xml" Name="Newtonsoft.Json.xml" />
+      </Component>
+      <Component Id="File_Owin_dll_22" Guid="E4327675-5AA0-4247-0FAD-FC540EFD8CC8">
+        <File Id="File_Owin_dll_F_22" Source="Source/Owin.dll" Name="Owin.dll" />
+      </Component>
+      <Component Id="File_Sample_Core_dll_23" Guid="04A16BDA-00DA-9105-6585-A80A50258A1A">
+        <File Id="File_Sample_Core_dll_F_23" Source="Source/Sample.Core.dll" Name="Sample.Core.dll" />
+      </Component>
+      <Component Id="File_Sample_Core_dll_config_24" Guid="FCAE17FE-A6CF-1100-36A1-78783DBCCCFA">
+        <File Id="File_Sample_Core_dll_config_F_24" Source="Source/Sample.Core.dll.config" Name="Sample.Core.dll.config" />
+      </Component>
+      <Component Id="File_Sample_Core_pdb_25" Guid="D8F6D793-81C9-A3BB-13A9-2F4C20EA65A7">
+        <File Id="File_Sample_Core_pdb_F_25" Source="Source/Sample.Core.pdb" Name="Sample.Core.pdb" />
+      </Component>
+      <Component Id="File_System_Diagnostics_DiagnosticSource_dll_26" Guid="57104756-949D-9FF5-43AB-57D705825E91">
+        <File Id="File_System_Diagnostics_DiagnosticSource_dll_F_26" Source="Source/System.Diagnostics.DiagnosticSource.dll" Name="System.Diagnostics.DiagnosticSource.dll" />
+      </Component>
+      <Component Id="File_System_Diagnostics_DiagnosticSource_xml_27" Guid="C9EE65F4-E307-E9CA-9EC4-6BFB6865023B">
+        <File Id="File_System_Diagnostics_DiagnosticSource_xml_F_27" Source="Source/System.Diagnostics.DiagnosticSource.xml" Name="System.Diagnostics.DiagnosticSource.xml" />
+      </Component>
+      <Component Id="File_System_Net_Http_Formatting_dll_28" Guid="87682E73-102A-D588-406A-B3E77B0C73BC">
+        <File Id="File_System_Net_Http_Formatting_dll_F_28" Source="Source/System.Net.Http.Formatting.dll" Name="System.Net.Http.Formatting.dll" />
+      </Component>
+      <Component Id="File_System_Net_Http_Formatting_xml_29" Guid="6B75314C-F8D4-7E20-43D0-17C0A965CBB3">
+        <File Id="File_System_Net_Http_Formatting_xml_F_29" Source="Source/System.Net.Http.Formatting.xml" Name="System.Net.Http.Formatting.xml" />
+      </Component>
+      <Component Id="File_System_Web_Helpers_dll_30" Guid="ED4CB09F-3CFF-803F-7556-6749D4AEFF42">
+        <File Id="File_System_Web_Helpers_dll_F_30" Source="Source/System.Web.Helpers.dll" Name="System.Web.Helpers.dll" />
+      </Component>
+      <Component Id="File_System_Web_Helpers_xml_31" Guid="A2959A81-F2E0-3C6E-C755-92DAB73E1919">
+        <File Id="File_System_Web_Helpers_xml_F_31" Source="Source/System.Web.Helpers.xml" Name="System.Web.Helpers.xml" />
+      </Component>
+      <Component Id="File_System_Web_Http_dll_32" Guid="D64F978E-ED15-0CCA-3038-15B99C732B5D">
+        <File Id="File_System_Web_Http_dll_F_32" Source="Source/System.Web.Http.dll" Name="System.Web.Http.dll" />
+      </Component>
+      <Component Id="File_System_Web_Http_xml_33" Guid="D3E4CD04-D6B5-2E4E-95D5-6FDD86D20FA7">
+        <File Id="File_System_Web_Http_xml_F_33" Source="Source/System.Web.Http.xml" Name="System.Web.Http.xml" />
+      </Component>
+      <Component Id="File_System_Web_Mvc_dll_34" Guid="D6E14FCD-5432-DEDE-278A-27EED50FCEF5">
+        <File Id="File_System_Web_Mvc_dll_F_34" Source="Source/System.Web.Mvc.dll" Name="System.Web.Mvc.dll" />
+      </Component>
+      <Component Id="File_System_Web_Mvc_xml_35" Guid="14660750-1C93-7FCB-1969-A46B2F505677">
+        <File Id="File_System_Web_Mvc_xml_F_35" Source="Source/System.Web.Mvc.xml" Name="System.Web.Mvc.xml" />
+      </Component>
+      <Component Id="File_System_Web_Razor_dll_36" Guid="B1DD6E64-9085-2A6F-3B79-E0D4669F9D6D">
+        <File Id="File_System_Web_Razor_dll_F_36" Source="Source/System.Web.Razor.dll" Name="System.Web.Razor.dll" />
+      </Component>
+      <Component Id="File_System_Web_Razor_xml_37" Guid="90E63A52-6691-D9A2-43EB-398050866D34">
+        <File Id="File_System_Web_Razor_xml_F_37" Source="Source/System.Web.Razor.xml" Name="System.Web.Razor.xml" />
+      </Component>
+      <Component Id="File_System_Web_WebPages_Deployment_dll_38" Guid="96C5B89E-3ED7-66AA-99E4-DFC049B5E272">
+        <File Id="File_System_Web_WebPages_Deployment_dll_F_38" Source="Source/System.Web.WebPages.Deployment.dll" Name="System.Web.WebPages.Deployment.dll" />
+      </Component>
+      <Component Id="File_System_Web_WebPages_Deployment_xml_39" Guid="73EDBFD8-8187-79E0-7A21-973B69FF2DE4">
+        <File Id="File_System_Web_WebPages_Deployment_xml_F_39" Source="Source/System.Web.WebPages.Deployment.xml" Name="System.Web.WebPages.Deployment.xml" />
+      </Component>
+      <Component Id="File_System_Web_WebPages_dll_40" Guid="B8AE7444-ED41-69E3-3B29-6234DA2B6910">
+        <File Id="File_System_Web_WebPages_dll_F_40" Source="Source/System.Web.WebPages.dll" Name="System.Web.WebPages.dll" />
+      </Component>
+      <Component Id="File_System_Web_WebPages_Razor_dll_41" Guid="77545948-A52B-594E-8F83-200600D735C5">
+        <File Id="File_System_Web_WebPages_Razor_dll_F_41" Source="Source/System.Web.WebPages.Razor.dll" Name="System.Web.WebPages.Razor.dll" />
+      </Component>
+      <Component Id="File_System_Web_WebPages_Razor_xml_42" Guid="55EA55F7-8B2C-307B-D90E-9ABFE4A62A9B">
+        <File Id="File_System_Web_WebPages_Razor_xml_F_42" Source="Source/System.Web.WebPages.Razor.xml" Name="System.Web.WebPages.Razor.xml" />
+      </Component>
+      <Component Id="File_System_Web_WebPages_xml_43" Guid="21782845-88E2-1BC5-FE15-7ABFE8A21B31">
+        <File Id="File_System_Web_WebPages_xml_F_43" Source="Source/System.Web.WebPages.xml" Name="System.Web.WebPages.xml" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Include xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Application Information -->
+  <?define AppName="TestInstall"?>
+  <?define AppVersion="1.0.0.0"?>
+  <?define CompanyName="Your Company"?>
+  <?define AppUpgradeCode="BF8CF092-FCC0-48B9-8CAD-AAEFC0049B23"?>
+
+  <!-- Installation Path -->
+  <?define InstallPath="C:\temp\testInstall"?>
+</Include>

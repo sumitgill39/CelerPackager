@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix  xmlns="http://wixtoolset.org/schemas/v4/wxs"
+      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  
+  <!-- Variables -->
+  <?include Variables.wxi ?>
+  
+  <Package
+    Name="$(var.AppName)"
+    Version="$(var.AppVersion)"
+    Manufacturer="$(var.CompanyName)"
+    UpgradeCode="$(var.AppUpgradeCode)"
+    Compressed="true"
+    Scope="perMachine">
+    
+    <MediaTemplate EmbedCab="yes" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed."  />
+    
+    <!-- Set installation folder -->
+    <SetDirectory Id="INSTALLFOLDER" Value="$(var.InstallPath)" />
+    
+    <!-- Feature to install -->
+    <Feature Id="Complete" Title="$(var.AppName)" Level="1">
+      <ComponentGroupRef Id="WebApplicationFiles" />
+    </Feature>
+
+    <ui:WixUI Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+  </Package>
+  
+  <!-- Directory structure in Fragment -->
+  <Fragment>
+    <StandardDirectory Id="TARGETDIR">
+      <Directory Id="INSTALLFOLDER" />
+    </StandardDirectory>
+  </Fragment>
+  
+</Wix>
